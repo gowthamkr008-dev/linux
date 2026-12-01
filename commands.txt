@@ -1,0 +1,46 @@
+ls   = list 
+
+ll   = display file permision ,owner namelast modify date file or directory name
+chmod = change the permission of the file
+cd = change directory 
+cp = copy the file one to another
+cat = to display the what we given throw the command line file
+echo = display throught the command line
+nm a.out = display the address of the datas used
+vi = open editor 
+ipcs -m = to see the shared memory 
+ipcrm -m ID = delete the shared memory 
+ipcrm -M key in hexa formate = delete the shared memory
+rm = delete the file 
+rmdir = delete the firectory 
+ps {
+Command	Purpose
+ps	Shows current terminal processes
+ps -a	Shows processes associated with terminals
+ps -A	Shows all processes
+ps -e	Shows all processes
+ps -f	Shows full-format process information
+ps -u	Displays processes by user
+ps aux	Shows detailed processes from all users
+ps -ef	Shows all processes in full format
+ps -p 1234	Shows process with PID 1234
+
+
+
+} = to diapley the current  process 
+
+kill -9 pid stop od abort the process
+echo $? =get the exit status of the last executed command.
+
+fg and bg{
+  
+  Command	Purpose
+fg	Brings a job to the foreground
+bg	Resumes a stopped job in the background
+jobs	Lists background and stopped jobs
+Ctrl + Z	Suspends the current foreground job
+Ctrl + C	Terminates the foreground process
+
+
+
+}

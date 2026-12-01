@@ -1,0 +1,132 @@
+#include <stdio.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <errno.h>
+#include <string.h>
+#include <sys/stat.h>
+
+extern int optind;
+
+int line_flag,word_flag ,char_flag ;
+
+void word_count_(int fd,int *line_count,int * word_count,int *char_count){
+
+  char ch,bch = ' ';
+  *line_count = 0;
+  *word_count = 0;
+  *char_count = 0;
+  int c;
+  while ( c = (read(fd,&ch,1) > 0) )
+  {
+   
+    if((ch == ' ' ||ch == '\n') && (bch != ' ' && bch != '\n')){
+      (*word_count)++;
+    }
+     if(ch == '\n'){
+      (*line_count)++;
+    }
+
+    bch = ch;
+    (*char_count)++;
+  }
+  if(bch != ' '&& bch != '\n'){
+    (*word_count)++;
+  }
+
+  // printf("%d %d %d\n",*line_count,*word_count,*char_count);
+}
+void print_count(int line,int char_c,int word,int f){
+
+  printf("    ");
+  if(f == 0){
+  if(line_flag == 1){
+    printf("%d ",line);
+  }
+  if(word_flag == 1){
+    printf("%d ",word);
+  }
+  if(char_flag == 1){
+    printf("%d ",char_c);
+  }
+}else{
+  printf("%d %d %d ",line,word,char_c);
+}
+ 
+}
+
+int main(int argc,char * argv[]){
+  
+
+int line_count = 0,word_count = 0,char_count = 0;
+ 
+  if(argc < 2){
+    
+    word_count_(STDIN_FILENO,&line_count,&word_count,&char_count);
+    print_count(line_count,word_count,char_count,1);
+    printf("\n");
+    return 0;
+  }
+
+
+  char ch;
+   while( (ch = getopt(argc,argv,"lwc") ) >0){
+    switch (ch)
+    {
+    case 'l':
+    line_flag = 1;
+    break;
+    case 'w':
+    word_flag = 1;
+    break;
+    case 'c':
+    char_flag = 1;
+    break;
+    }
+  }
+
+  if(line_flag == 0 && char_flag == 0 && word_flag == 0){
+    line_flag = 1;
+    char_flag = 1;
+    word_flag = 1;
+  }
+
+  // printf("\noptind : %d\n",optind);
+  if(argv[optind] == NULL){
+    word_count_(STDIN_FILENO,&line_count,&word_count,&char_count);
+    print_count(line_count,word_count,char_count,0);
+  }else{
+    // printf("flag : %d %d %d\n",line_flag,char_flag,word_flag);
+
+  int l_total = 0,w_total = 0,c_total = 0,fcount = 0;
+
+
+  while(argv[optind] != NULL){
+    int fd = open(argv[optind],O_RDONLY);
+    
+    if(fd == -1){
+      perror("Error : ");
+      optind++;
+    }else{
+
+      word_count_(fd,&line_count,&word_count,&char_count);
+      l_total += line_count;
+      w_total += word_count;
+      c_total += char_count;
+
+      print_count(line_count,char_count,word_count,0);
+      printf(" %s \n",argv[optind]);
+      optind++;
+      fcount++;
+
+    }
+  }
+
+  if(fcount == 2){
+   print_count(l_total,c_total,w_total,0);
+   printf("Total \n");
+  }
+
+
+}
+  printf("\n");
+}

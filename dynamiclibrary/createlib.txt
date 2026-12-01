@@ -1,0 +1,14 @@
+
+gcc -fpic -shared file1.c file2.c -o libdynamic.so
+
+                 <file names of c> -o for 
+
+
+gcc main.c -L. -ldynamic
+
+-L.   present working directory 
+
+export LD_LIBRARY_PATH="/home/gowtham/Linux_Internals/dynamiclibrary"
+
+
+pic position independent code

@@ -1,0 +1,8 @@
+a.out
+file2.c
+file2.o
+file3.c
+file3.o
+librarystatic.a
+main.c
+new.txt
