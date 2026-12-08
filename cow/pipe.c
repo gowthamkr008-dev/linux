@@ -91,7 +91,7 @@ int main(){
 #endif
 
 
-#if 0
+#if 1
 
 int main(){
   int fd[2],status,count =0;
@@ -121,8 +121,8 @@ int main(){
     close(fd[0]);
       printf("parent process : \n");
       printf("enter a data : ");
-      // scanf("%[^\n]",buff);
-      // write(fd[1],buff,strlen(buff) + 1);   // when the buff is full write will wait when the buff is empty 
+      scanf("%[^\n]",buff);
+      write(fd[1],buff,strlen(buff) + 1);   // when the buff is full write will wait when the buff is empty 
       close(fd[1]);
       break;
 
