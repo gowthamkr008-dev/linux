@@ -195,7 +195,7 @@ int main(){
 
 
 
-#if 1
+#if 0
 
 sem_t sem;
 void *function1(void *ptr){
@@ -232,6 +232,38 @@ int main(){
 
 
 #if 1
+//8-12-2026
+sem_t sem;
+int x,y,sum;
+void *read_date(void *ptr){
+  printf("enter two numbers: ");
+  scanf("%d %d",&x,&y);
+  sem_post(&sem);
+
+ }
+
+
+ void *add_num(void *ptr){
+  sem_wait(&sem);
+  sum = x + y;
+  printf("Sum : %d\n",sum);
+ }
+
+int main(){
+  // both function execute s
+  pthread_t tid1[5],tid2;
+  sem_init(&sem,0,0);//already the counter is zeor when wait will wait that time initial the post to increment as 1 that time wait relese the resouse the no execue the second thread
+  // sem_init(&sem,1,2);//based on the second value number of thread will run will be finalised 
+  pthread_create(&tid1[0],NULL,read_date,NULL);
+  pthread_create(&tid1[1],NULL,add_num,NULL);
+  
+  pthread_join(tid1[0],NULL);//wait till the function complete the process 
+  pthread_join(tid1[1],NULL);//wait till the function complete the process 
+
+  printf("Main thread is terminate\n");
+  return 0;
+}
+
 
 
 #endif

@@ -26,6 +26,9 @@ int main(int argc,char *argv[]){
     printf(" Error: No arguments passed,Provide atleast one pipe  or more\n");
     return -1;
   }
+
+  printf("%d\n",argc);
+
   int cmd_pos[argc];
   cmd_pos[0] = 1;
   int cmd_count = 1;
