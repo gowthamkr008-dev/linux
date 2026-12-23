@@ -621,7 +621,7 @@ int main(){
 }
 
 #endif
-#if 1
+#if 0
 
 struct sigaction new,old;
 int count;

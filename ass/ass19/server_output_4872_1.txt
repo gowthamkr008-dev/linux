@@ -1,0 +1,6 @@
+ 20:32:46 up 12 min,  1 user,  load average: 0.16, 0.15, 0.09
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+gowtham  pts/1    -                20:20   12:40   0.06s  0.03s -bash
+ 20:32:46 up 12 min,  1 user,  load average: 0.16, 0.15, 0.09
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+gowtham  pts/1    -                20:20   12:40   0.06s  0.03s -bash
